@@ -16,7 +16,7 @@ async function getRpyInfo(file, path) {
   if (head === "t13r" && (user.game === "th14" || (user.game !== "th13" && /(?:^|\/)th14_[^/]*$/.test(path)))) {
     head = "t14r";
   }
-  if (head === "T6RP" && rpy[4] >= 0xf) {
+  if (head === "T6RP" && new DataView(rpy.slice(4, 6).buffer).getUint16(0, true) >= 0x10f) {
     head = "T6RPnc";
   }
   switch (head) {
